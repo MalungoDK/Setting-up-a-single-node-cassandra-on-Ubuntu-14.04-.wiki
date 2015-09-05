@@ -4,21 +4,22 @@ I have been working on my final project at the university, and setting up a cass
 
 I would like to share how I got cassandra to work in a network with the proxy server. In my setup, I have more than one node, however, I will first share how to set it up on a single node.
 
-**# Installing Java**
+**1. Installing Java**
 
 In order to install cassandra I needed to install Java 7 or 8, but I used Java 7 instead.
 
 **sudo apt-get update**
 **sudo apt-get install openjdk-7-jdk**
 
-**## Add DataStax community repository**
+**2. Add DataStax community repository**
+
 After installing Java 7, I then added DataStax Community repository to the source files 
 
 echo "deb http://debian.datastax.com/community stable main" | sudo tee -a /etc/apt/sources.list.d/cassandra.sources.list
 
 After adding the repository, I had to add the DataStax repository key to my aptitude trusted key. However, Because I was working in a network under a proxy server, I had to do some extra effort which is explained bellow.
 
-**## Edit the /etc/apt/apt.conf**
+**3. Edit the /etc/apt/apt.conf**
 
 **sudo vi /etc/apt/apt.conf**
 
@@ -32,19 +33,19 @@ Acquire::http::proxy "http://samba:1234@10.2.2.3:8080/";
 
 Save and quit this file. 
 
-## Export HTTP proxy
+**4. Export HTTP proxy**
 
 Again, I had to replace the fields on the commands with my details. After exporting the HTTP proxy, I was then able to add the DataStax Community repositoty key to my aptitude trusted key. Before I figured this out, I was getting connection timeout when trying to add the key.
 
 **export http_proxy="http://username:password@ProxyIPAddress:Port"**
 
-**### Add DataStax Community key to aptitude trusted key**
+**5. Add DataStax Community key to aptitude trusted key**
 
 **curl -L http://debian.datastax.com/debian/repo_key | sudo apt-key add -**
 
 After adding the key I was finally able to install cassandra
 
-**### Install Cassandra**
+**6. Install Cassandra**
 
 **sudo apt-get update**
 
@@ -60,9 +61,9 @@ cassandra:x:***:***:Cassandra database,,,:/var/lib/cassandra:/bin/bash
 
 basically I only changed **/false** to **/bash**, otherwise everything else remains the same.
 
-**### Run Cassandra**
+**7. Run Cassandra**
 
-**sudo /usr/sbin/cassandra **
+**sudo /usr/sbin/cassandra**
 
 When I got to this point, I had my single node cassandra working.However, because this is only a single node cluster, There was no need to make changes in the cassandra.yaml file.
 
