@@ -18,9 +18,9 @@ echo "deb http://debian.datastax.com/community stable main" | sudo tee -a /etc/a
 
 After adding the repository, I had to add the DataStax repository key to my aptitude trusted key. However, Because I was working in a network under a proxy server, I had to do some extra effort which is explained bellow.
 
-## **Edit the /etc/apt/apt.conf**
+**## Edit the /etc/apt/apt.conf**
 
-**vi /etc/apt/apt.conf**
+**sudo vi /etc/apt/apt.conf**
 
 The content of this file should be the following
 
@@ -62,5 +62,9 @@ basically I only changed **/false** to **/bash**, otherwise everything else rema
 
 **### Run Cassandra**
 
+**sudo /usr/sbin/cassandra **
 
+When I got to this point, I had my single node cassandra working.However, because this is only a single node cluster, There was no need to make changes in the cassandra.yaml file.
+
+Thanks, I hope this tutorial will help others working on similar projects as well.
 
